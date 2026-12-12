@@ -22,17 +22,13 @@ layout: compress
       <div class="container d-flex flex-column px-xxl-5">
         {% include topbar.html lang=lang %}
 
-        <nav class="portfolio-bridge" aria-label="Portfolio navigation">
-          <a href="{{ site.url }}/"><span aria-hidden="true">←</span> Back to portfolio</a>
-        </nav>
-
         <div class="row flex-grow-1">
           <main aria-label="Main Content" class="col-12 col-lg-11 col-xl-9 px-md-4">
             {% if page.layout == 'home' %}
               <section class="notes-hero" aria-labelledby="notes-heading">
-                <p class="notes-kicker">ALLAKORI / SECURITY NOTES</p>
-                <h1 id="notes-heading">Understanding security, one investigation at a time.</h1>
-                <p class="notes-intro">Findings, project lessons and investigations, alongside hands-on CTF writeups.</p>
+                <p class="notes-kicker">Security Notes</p>
+                <h1 id="notes-heading">Research, writeups &amp; technical notes.</h1>
+                <p class="notes-intro">Security investigations, vulnerability research, lessons from projects and hands-on CTF writeups.</p>
                 <a class="notes-explore" href="{{ '/categories/' | relative_url }}">Explore topics <span aria-hidden="true">↗</span></a>
               </section>
             {% endif %}
