@@ -82,31 +82,57 @@ code, pre, .notes-kicker {
 #avatar {
   border-color: var(--sidebar-border-color);
 }
-.portfolio-bridge {
-  display: flex;
-  justify-content: flex-end;
-  padding: .35rem 1.5rem .7rem;
+/* The portfolio link lives in the native Chirpy top bar. */
+#topbar {
+  gap: .65rem;
 }
-.portfolio-bridge a,
+#topbar #breadcrumb {
+  min-width: 0;
+  flex: 1 1 auto;
+  width: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#topbar .portfolio-bridge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: .35rem .65rem;
+  border: 1px solid var(--main-border-color);
+  border-radius: 8px;
+  white-space: nowrap;
+}
+#topbar .portfolio-bridge:hover {
+  background: var(--card-hover-bg);
+  border-color: var(--link-color);
+}
+#topbar search {
+  flex-shrink: 0;
+}
+#topbar .portfolio-bridge,
 .notes-explore {
   color: var(--link-color);
   font-size: .82rem;
   font-weight: 700;
   text-decoration: none;
 }
-.portfolio-bridge a:hover,
+#topbar .portfolio-bridge:hover,
 .notes-explore:hover {
   color: var(--heading-color);
   text-decoration: underline;
 }
-.portfolio-bridge a:focus-visible,
+#topbar .portfolio-bridge:focus-visible,
 .notes-explore:focus-visible {
   outline: 2px solid var(--link-color);
   outline-offset: 4px;
 }
 .notes-hero {
-  margin: 1.25rem 0 2rem;
-  padding: clamp(1.5rem, 3vw, 2.5rem);
+  margin: 1rem 0 1.5rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
   border: 1px solid var(--main-border-color);
   border-radius: 15px;
   background:
@@ -119,19 +145,20 @@ code, pre, .notes-kicker {
   font-size: .66rem;
   font-weight: 700;
   letter-spacing: .12em;
+  text-transform: uppercase;
 }
 .notes-hero h1 {
-  max-width: 18ch;
-  margin: 0 0 1rem;
+  max-width: 24ch;
+  margin: 0 0 .65rem;
   color: var(--heading-color);
-  font-size: clamp(2rem, 3.6vw, 3.35rem);
+  font-size: clamp(1.75rem, 2.8vw, 2.65rem);
   font-weight: 800;
   letter-spacing: -.055em;
   line-height: 1.12;
 }
 .notes-intro {
-  max-width: 48ch;
-  margin: 0 0 1.2rem;
+  max-width: 62ch;
+  margin: 0 0 .85rem;
   color: var(--text-color);
   font-size: .96rem;
   line-height: 1.75;
@@ -155,16 +182,39 @@ code, pre, .notes-kicker {
 article .content {
   line-height: 1.8;
 }
-@media (max-width: 767px) {
-  .portfolio-bridge {
-    justify-content: flex-start;
-    padding: .65rem .2rem .25rem;
+#post-list {
+  margin-top: 1.5rem;
+}
+@media (max-width: 849px) {
+  #topbar { gap: .25rem; }
+  #topbar-title {
+    min-width: 0;
+    flex: 1 1 auto;
+    width: auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: Inter, system-ui, sans-serif;
   }
+  #topbar .portfolio-bridge {
+    min-width: 38px;
+    min-height: 38px;
+    padding: .25rem;
+  }
+  #topbar .portfolio-bridge-label { display: none; }
+  /* Do not compete with Chirpy's expanded mobile search. */
+  #topbar:has(#search.d-flex) .portfolio-bridge,
+  #topbar:has(#search-trigger.d-none) .portfolio-bridge,
+  #topbar:has(#search-cancel.d-block) .portfolio-bridge {
+    display: none;
+  }
+}
+@media (max-width: 767px) {
   .notes-hero {
     margin: .8rem 0 1.6rem;
     padding: 1.45rem;
   }
   .notes-hero h1 {
-    font-size: clamp(1.9rem, 8vw, 2.65rem);
+    font-size: clamp(1.65rem, 6vw, 2.2rem);
   }
 }
