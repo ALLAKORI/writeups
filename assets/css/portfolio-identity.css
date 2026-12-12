@@ -1,0 +1,170 @@
+/* Portfolio identity on top of Chirpy; layouts, URLs and reading features stay intact. */
+:root[data-bs-theme="dark"] {
+  --main-bg: #0b1422;
+  --main-border-color: #29405d;
+  --text-color: #d2dfee;
+  --text-muted-color: #9eb2cc;
+  --text-muted-highlight-color: #c5d5e8;
+  --heading-color: #eef5ff;
+  --label-color: #bdd0e6;
+  --link-color: #94c6ff;
+  --link-underline-color: #466b91;
+  --sidebar-bg: #101c2d;
+  --sidebar-border-color: #29405d;
+  --sidebar-muted-color: #9eb2cc;
+  --sidebar-active-color: #eef5ff;
+  --sidebar-hover-bg: #1b3049;
+  --site-title-color: #eef5ff;
+  --site-subtitle-color: #9eb2cc;
+  --topbar-bg: rgba(11, 20, 34, .93);
+  --topbar-text-color: #c5d5e8;
+  --post-list-text-color: #bdcde0;
+  --card-bg: #101c2d;
+  --card-hover-bg: #16263c;
+  --card-shadow: none;
+  --search-border-color: #36506d;
+  --search-icon-color: #9eb2cc;
+  --toc-highlight: #94c6ff;
+  --tag-border: #36506d;
+  --tag-hover: #1b3049;
+}
+
+:root[data-bs-theme="light"] {
+  --main-bg: #f8fafd;
+  --main-border-color: #dce6f0;
+  --text-color: #243a53;
+  --text-muted-color: #586f8b;
+  --heading-color: #14263e;
+  --label-color: #465e79;
+  --link-color: #245f9e;
+  --link-underline-color: #b8cde3;
+  --sidebar-bg: #eef4fb;
+  --sidebar-border-color: #dce6f0;
+  --sidebar-muted-color: #526a84;
+  --sidebar-active-color: #14263e;
+  --sidebar-hover-bg: #dce9f7;
+  --site-title-color: #14263e;
+  --site-subtitle-color: #586f8b;
+  --topbar-bg: rgba(248, 250, 253, .95);
+  --post-list-text-color: #465e79;
+  --card-bg: #fff;
+  --card-hover-bg: #f1f6fc;
+  --card-shadow: none;
+  --search-border-color: #c7d7e8;
+  --search-icon-color: #586f8b;
+  --toc-highlight: #245f9e;
+  --tag-border: #c7d7e8;
+  --tag-hover: #e7f0fa;
+}
+
+body, h1, h2, h3, h4, h5, .site-title {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+code, pre, .notes-kicker {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+#sidebar .site-title {
+  color: var(--site-title-color);
+  font-size: 1.3rem;
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+#sidebar .site-subtitle {
+  max-width: 190px;
+  font-size: .84rem;
+  font-style: normal !important;
+  line-height: 1.55;
+}
+#sidebar .nav-link {
+  border-radius: 8px;
+}
+#avatar {
+  border-color: var(--sidebar-border-color);
+}
+.portfolio-bridge {
+  display: flex;
+  justify-content: flex-end;
+  padding: .35rem 1.5rem .7rem;
+}
+.portfolio-bridge a,
+.notes-explore {
+  color: var(--link-color);
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.portfolio-bridge a:hover,
+.notes-explore:hover {
+  color: var(--heading-color);
+  text-decoration: underline;
+}
+.portfolio-bridge a:focus-visible,
+.notes-explore:focus-visible {
+  outline: 2px solid var(--link-color);
+  outline-offset: 4px;
+}
+.notes-hero {
+  margin: 1.25rem 0 2rem;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border: 1px solid var(--main-border-color);
+  border-radius: 15px;
+  background:
+    linear-gradient(130deg, rgba(67, 127, 195, .14), transparent 65%),
+    var(--card-bg);
+}
+.notes-kicker {
+  margin: 0 0 .9rem;
+  color: var(--link-color);
+  font-size: .66rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+}
+.notes-hero h1 {
+  max-width: 18ch;
+  margin: 0 0 1rem;
+  color: var(--heading-color);
+  font-size: clamp(2rem, 3.6vw, 3.35rem);
+  font-weight: 800;
+  letter-spacing: -.055em;
+  line-height: 1.12;
+}
+.notes-intro {
+  max-width: 48ch;
+  margin: 0 0 1.2rem;
+  color: var(--text-color);
+  font-size: .96rem;
+  line-height: 1.75;
+}
+#post-list .card-wrapper {
+  border: 1px solid var(--main-border-color);
+  border-radius: 13px;
+  box-shadow: none;
+}
+#post-list .card-wrapper:hover {
+  border-color: var(--link-color);
+}
+#post-list .card-title {
+  font-weight: 700;
+  letter-spacing: -.025em;
+}
+#panel-wrapper .panel-heading {
+  color: var(--heading-color);
+  font-weight: 700;
+}
+article .content {
+  line-height: 1.8;
+}
+@media (max-width: 767px) {
+  .portfolio-bridge {
+    justify-content: flex-start;
+    padding: .65rem .2rem .25rem;
+  }
+  .notes-hero {
+    margin: .8rem 0 1.6rem;
+    padding: 1.45rem;
+  }
+  .notes-hero h1 {
+    font-size: clamp(1.9rem, 8vw, 2.65rem);
+  }
+}
