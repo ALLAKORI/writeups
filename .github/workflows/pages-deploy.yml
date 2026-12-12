@@ -19,7 +19,7 @@ permissions:
 
 # Allow one concurrent deployment
 concurrency:
-  group: "pages"
+  group: "pages-${{ github.ref }}"
   cancel-in-progress: true
 
 jobs:
@@ -41,12 +41,31 @@ jobs:
           ruby-version: 3.4
           bundler-cache: true
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
       - name: Build site
         run: bundle exec jekyll b
         env:
           JEKYLL_ENV: "production"
 
+      - name: Check published pages and anchors
+        run: |
+          git fetch --no-tags origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
+          node tools/check-public-links.mjs
+
+      - name: Upload preview for review
+        if: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/master' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: blog-preview
+          path: _site
+          retention-days: 3
+
       - name: Deploy to gh-pages
+        if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master' }}
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

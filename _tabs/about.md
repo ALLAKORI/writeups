@@ -4,9 +4,9 @@ icon: fas fa-info-circle
 order: 4
 ---
 
-I am Kossi Richard Allado, a second-year Cybersecurity & AI engineering student at ENSA Beni Mellal, Morocco.
+I am Kossi Richard Allado, a final-year Cybersecurity & AI engineering student at ENSA Beni Mellal, Morocco.
 
-This blog is the technical writeup section of my portfolio. It is focused on CTFs, DFIR, web exploitation, pwn, Active Directory and threat hunting notes.
+This is where I share security findings, investigations, lessons from projects and CTF writeups. Articles distinguish controlled labs from other research and explain the evidence and limits of each result.
 
 Main portfolio: <https://allakori.github.io>
 

@@ -1,6 +1,6 @@
-# ALLAKORI Writeups
+# ALLAKORI Security Notes
 
-Dedicated technical writeup blog for Kossi Richard Allado.
+Security findings, investigations, project lessons and CTF writeups by Kossi Richard Allado.
 
 Site target:
 
@@ -29,8 +29,8 @@ Current posts:
 The blog is configured for:
 
 ```yaml
-title: ALLAKORI — Writeups
-tagline: CTF, DFIR, web, pwn, AD — technical notes
+title: ALLAKORI — Security Notes
+tagline: Findings, investigations, labs and CTFs
 url: https://allakori.github.io
 baseurl: /writeups
 timezone: Africa/Casablanca

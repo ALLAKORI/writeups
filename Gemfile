@@ -2,7 +2,8 @@
 
 source "https://rubygems.org"
 
-gem "jekyll-theme-chirpy", "~> 7.5"
+# Keep the customized default layout aligned with the deployed theme.
+gem "jekyll-theme-chirpy", "= 7.6.0"
 
 gem "html-proofer", "~> 5.0", group: :test
 
