@@ -51,6 +51,16 @@ for (const file of published) {
       errors.push(`Invalid Chirpy panel order in ${file}: recommendations must precede the sticky TOC`);
     }
   }
+  // Preserve the native search/TOC controls and ensure the portfolio link stays in the header.
+  const topbar = newHtml.match(/<header\b[^>]*\bid=["']topbar-wrapper["'][^>]*>[\s\S]*?<\/header>/i)?.[0];
+  if (topbar) {
+    for (const id of ["breadcrumb", "sidebar-trigger", "topbar-title", "search-trigger", "search", "search-input", "search-cancel"]) {
+      if (!ids(topbar).has(id)) errors.push(`Missing native topbar control in ${file}: #${id}`);
+    }
+    if (!topbar.includes('href="https://allakori.github.io/"')) errors.push(`Portfolio link outside topbar in ${file}`);
+  } else if (ids(oldHtml).has("topbar-wrapper")) {
+    errors.push(`Missing native topbar in ${file}`);
+  }
   const newIds = ids(newHtml);
   for (const id of ids(oldHtml)) {
     if (!newIds.has(id)) errors.push(`Missing anchor in ${file}: #${id}`);
