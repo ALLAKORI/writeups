@@ -39,6 +39,18 @@ for (const file of published) {
     maxBuffer: 10 * 1024 * 1024
   });
   const newHtml = readFileSync(output, "utf8");
+  // Chirpy's sticky desktop TOC must follow the recommendations in DOM order.
+  // Reversing this order makes subsequent content scroll behind the sticky TOC.
+  const panelStart = newHtml.search(/\bid=["']panel-wrapper["']/i);
+  const panelEnd = newHtml.indexOf("</aside>", panelStart);
+  if (panelStart !== -1 && panelEnd !== -1) {
+    const panel = newHtml.slice(panelStart, panelEnd);
+    const tocStart = panel.search(/\bid=["']toc-wrapper["']/i);
+    const accessStart = panel.search(/\bclass=["'][^"']*\baccess\b[^"']*["']/i);
+    if (tocStart !== -1 && (accessStart === -1 || accessStart > tocStart)) {
+      errors.push(`Invalid Chirpy panel order in ${file}: recommendations must precede the sticky TOC`);
+    }
+  }
   const newIds = ids(newHtml);
   for (const id of ids(oldHtml)) {
     if (!newIds.has(id)) errors.push(`Missing anchor in ${file}: #${id}`);
