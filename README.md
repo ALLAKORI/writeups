@@ -29,8 +29,8 @@ Current posts:
 The blog is configured for:
 
 ```yaml
-title: ALLAKORI — Security Notes
-tagline: Findings, investigations, labs and CTFs
+title: ALLAKORI
+tagline: Security research, writeups & technical notes
 url: https://allakori.github.io
 baseurl: /writeups
 timezone: Africa/Casablanca

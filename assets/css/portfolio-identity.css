@@ -24,6 +24,7 @@
   --card-shadow: none;
   --search-border-color: #36506d;
   --search-icon-color: #9eb2cc;
+  --input-focus-border-color: #94c6ff;
   --toc-highlight: #94c6ff;
   --tag-border: #36506d;
   --tag-hover: #1b3049;
@@ -46,12 +47,14 @@
   --site-title-color: #14263e;
   --site-subtitle-color: #586f8b;
   --topbar-bg: rgba(248, 250, 253, .95);
+  --topbar-text-color: #243a53;
   --post-list-text-color: #465e79;
   --card-bg: #fff;
   --card-hover-bg: #f1f6fc;
   --card-shadow: none;
   --search-border-color: #c7d7e8;
   --search-icon-color: #586f8b;
+  --input-focus-border-color: #245f9e;
   --toc-highlight: #245f9e;
   --tag-border: #c7d7e8;
   --tag-hover: #e7f0fa;
@@ -72,6 +75,9 @@ code, pre, .notes-kicker {
 }
 #sidebar .site-subtitle {
   max-width: 190px;
+  height: auto;
+  min-height: 3rem;
+  overflow-wrap: anywhere;
   font-size: .84rem;
   font-style: normal !important;
   line-height: 1.55;
@@ -111,7 +117,29 @@ code, pre, .notes-kicker {
   border-color: var(--link-color);
 }
 #topbar search {
-  flex-shrink: 0;
+  flex: 0 1 200px;
+  min-width: 0;
+}
+#topbar #search-input {
+  min-width: 0;
+}
+#topbar #search-cancel {
+  flex: 0 0 auto;
+}
+/* Chirpy toggles these classes when mobile search opens. Handle the same
+   state if the viewport is resized before the user presses Cancel. */
+#topbar:has(#search.d-flex) .portfolio-bridge,
+#topbar:has(#search.d-flex) #breadcrumb {
+  display: none;
+}
+#topbar #search.d-flex {
+  flex: 1 1 0;
+  width: auto;
+  max-width: none;
+  margin: 0 !important;
+}
+#topbar #search:focus-within {
+  border-color: var(--input-focus-border-color);
 }
 #topbar .portfolio-bridge,
 .notes-explore {
@@ -202,11 +230,9 @@ article .content {
     padding: .25rem;
   }
   #topbar .portfolio-bridge-label { display: none; }
-  /* Do not compete with Chirpy's expanded mobile search. */
-  #topbar:has(#search.d-flex) .portfolio-bridge,
-  #topbar:has(#search-trigger.d-none) .portfolio-bridge,
-  #topbar:has(#search-cancel.d-block) .portfolio-bridge {
-    display: none;
+  #topbar #sidebar-trigger,
+  #topbar #search-trigger {
+    flex: 0 0 auto;
   }
 }
 @media (max-width: 767px) {
